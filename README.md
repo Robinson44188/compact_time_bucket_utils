@@ -53,3 +53,10 @@ because the failure mode otherwise is a silently misaligned tiling.
 
 All timestamps and widths are plain integers in whatever unit you choose;
 the library never reads the clock.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
